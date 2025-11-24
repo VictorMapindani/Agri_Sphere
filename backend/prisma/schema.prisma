@@ -1,0 +1,323 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  FARMER
+  DEALER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  FULFILLED
+  CANCELLED
+}
+
+model User {
+  id            String    @id @default(uuid())
+  email         String    @unique
+  passwordHash  String
+  role          UserRole
+  displayName   String?
+  phone         String?
+  locale        String?   @default("en")
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  farmerFields   FarmerField[]
+  dealerProfile  DealerProfile?
+  ordersAsFarmer Order[]        @relation("OrdersAsFarmer")
+  ordersAsDealer Order[]        @relation("OrdersAsDealer")
+  ratingsGiven   Rating[]       @relation("RatingsGiven")
+  ratingsRecvd   Rating[]       @relation("RatingsReceived")
+  diseaseReports DiseaseReport[]
+  notifications  Notification[]
+}
+
+model FarmerField {
+  id        String   @id @default(uuid())
+  farmerId  String
+  name      String
+  sizeHa    Float
+  stageCode String
+  wardName  String?
+  lat       Float?
+  lng       Float?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  farmer User @relation(fields: [farmerId], references: [id])
+
+  @@index([farmerId])
+}
+
+model DealerProfile {
+  id          String   @id @default(uuid())
+  userId      String   @unique
+  shopName    String
+  address     String?
+  contactEmail String?
+  contactPhone String?
+  radiusKm    Float?   @default(25)
+  lat         Float?
+  lng         Float?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user     User           @relation(fields: [userId], references: [id])
+  products DealerProduct[]
+}
+
+model DealerProduct {
+  id        String   @id @default(uuid())
+  dealerId  String
+  sku       String?
+  name      String
+  unit      String
+  priceUsd  Float
+  quantity  Int
+  category  String?
+  updatedAt DateTime @updatedAt
+  createdAt DateTime @default(now())
+
+  dealer DealerProfile @relation(fields: [dealerId], references: [id])
+  orders Order[]
+
+  @@index([dealerId])
+}
+
+model Order {
+  id         String      @id @default(uuid())
+  farmerId   String
+  dealerId   String
+  productId  String
+  quantity   Int
+  status     OrderStatus @default(PENDING)
+  notes      String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+
+  farmer User          @relation("OrdersAsFarmer", fields: [farmerId], references: [id])
+  dealer User          @relation("OrdersAsDealer", fields: [dealerId], references: [id])
+  product DealerProduct @relation(fields: [productId], references: [id])
+  rating  Rating?
+
+  @@index([farmerId])
+  @@index([dealerId])
+}
+
+model DiseaseReport {
+  id             String   @id @default(uuid())
+  farmerId       String
+  imageUrl       String
+  diagnosis      String?
+  confidence     Float?
+  recommendation String?
+  createdAt      DateTime @default(now())
+
+  farmer User @relation(fields: [farmerId], references: [id])
+
+  @@index([farmerId])
+}
+
+model Advisory {
+  stageCode         String  @id
+  title             String
+  body              String
+  locale            String  @default("en")
+  notifyOffsetDays  Int?
+  updatedAt         DateTime @updatedAt
+  createdAt         DateTime @default(now())
+}
+
+model Rating {
+  id          String  @id @default(uuid())
+  fromUserId  String
+  toUserId    String
+  orderId     String?
+  score       Int
+  comment     String?
+  createdAt   DateTime @default(now())
+
+  fromUser User  @relation("RatingsGiven", fields: [fromUserId], references: [id])
+  toUser   User  @relation("RatingsReceived", fields: [toUserId], references: [id])
+  order    Order? @relation(fields: [orderId], references: [id])
+
+  @@check(score >= 1 && score <= 5)
+  @@index([toUserId])
+}
+
+model Notification {
+  id          String   @id @default(uuid())
+  profileId   String
+  message     String
+  scheduledAt DateTime?
+  status      String   @default("pending")
+  createdAt   DateTime @default(now())
+
+  profile User @relation(fields: [profileId], references: [id])
+
+  @@index([profileId])
+}
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  FARMER
+  DEALER
+}
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  FULFILLED
+  CANCELLED
+}
+
+model User {
+  id           String     @id @default(uuid())
+  email        String     @unique
+  passwordHash String
+  displayName  String
+  role         UserRole
+  phone        String?
+  locale       String?    @default("en")
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  dealerProfile   DealerProfile?
+  farmerFields    FarmerField[]
+  ordersAsFarmer  Order[]       @relation("FarmerOrders")
+  ordersAsDealer  Order[]       @relation("DealerOrders")
+  diseaseReports  DiseaseReport[]
+  ratingsGiven    Rating[]      @relation("RatingsGiven")
+  ratingsReceived Rating[]      @relation("RatingsReceived")
+  notifications   Notification[]
+}
+
+model DealerProfile {
+  id           String         @id @default(uuid())
+  userId       String         @unique
+  user         User           @relation(fields: [userId], references: [id])
+  shopName     String
+  address      String?
+  lat          Float?
+  lng          Float?
+  radiusKm     Float          @default(25)
+  contactPhone String?
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+
+  products DealerProduct[]
+}
+
+model DealerProduct {
+  id        String        @id @default(uuid())
+  dealerId  String
+  dealer    DealerProfile @relation(fields: [dealerId], references: [id])
+  name      String
+  sku       String
+  unit      String
+  priceUsd  Float
+  quantity  Float
+  category  String?
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  orders Order[]
+}
+
+model FarmerField {
+  id        String   @id @default(uuid())
+  farmerId  String
+  farmer    User     @relation(fields: [farmerId], references: [id])
+  name      String
+  sizeHa    Float
+  stage     String
+  lat       Float?
+  lng       Float?
+  ward      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([farmerId])
+  @@unique([id, farmerId])
+}
+
+model Order {
+  id        String      @id @default(uuid())
+  farmerId  String
+  dealerId  String
+  productId String
+  quantity  Float
+  status    OrderStatus @default(PENDING)
+  notes     String?
+  createdAt DateTime    @default(now())
+  updatedAt DateTime    @updatedAt
+
+  farmer User          @relation("FarmerOrders", fields: [farmerId], references: [id])
+  dealer User          @relation("DealerOrders", fields: [dealerId], references: [id])
+  product DealerProduct @relation(fields: [productId], references: [id])
+  ratings Rating[]
+}
+
+model DiseaseReport {
+  id             String   @id @default(uuid())
+  farmerId       String
+  farmer         User     @relation(fields: [farmerId], references: [id])
+  imageUrl       String
+  diagnosis      String
+  confidence     Float?
+  recommendation String?
+  createdAt      DateTime @default(now())
+}
+
+model Advisory {
+  id              String   @id @default(uuid())
+  stageCode       String   @unique
+  title           String
+  body            String
+  locale          String   @default("en")
+  notifyOffsetDays Int
+  createdAt       DateTime @default(now())
+}
+
+model Rating {
+  id         String   @id @default(uuid())
+  fromUserId String
+  toUserId   String
+  orderId    String?
+  score      Int
+  comment    String?
+  createdAt  DateTime @default(now())
+
+  fromUser User  @relation("RatingsGiven", fields: [fromUserId], references: [id])
+  toUser   User  @relation("RatingsReceived", fields: [toUserId], references: [id])
+  order    Order? @relation(fields: [orderId], references: [id])
+}
+
+model Notification {
+  id           String   @id @default(uuid())
+  profileId    String
+  profile      User     @relation(fields: [profileId], references: [id])
+  message      String
+  scheduledFor DateTime
+  status       String   @default("pending")
+  createdAt    DateTime @default(now())
+
+  @@index([profileId])
+}
+
