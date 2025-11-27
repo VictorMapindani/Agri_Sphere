@@ -1,5 +1,5 @@
 import { Image } from 'expo-image';
-import { Link } from 'expo-router';
+import { Href, Link } from 'expo-router';
 import React, { useEffect, useMemo, useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -19,7 +19,7 @@ type QuickAction = {
   title: string;
   subtitle: string;
   icon: IconName;
-  href: string;
+  href: any;
 };
 
 const quickActions: QuickAction[] = [
@@ -36,10 +36,10 @@ const quickActions: QuickAction[] = [
     href: '/(tabs)/advisory',
   },
   {
-    title: 'Find Dealers',
-    subtitle: 'Ranked by distance',
-    icon: 'mappin.and.ellipse',
-    href: '/(tabs)/dealers',
+    title: 'My Orders',
+    subtitle: 'Track purchases',
+    icon: 'cart.fill',
+    href: '/orders',
   },
 ];
 
@@ -342,7 +342,7 @@ function SectionHeader({
 }: {
   title: string;
   actionLabel?: string;
-  href?: string;
+  href?: any;
 }) {
   if (!actionLabel || !href) {
     return <ThemedText type="subtitle">{title}</ThemedText>;

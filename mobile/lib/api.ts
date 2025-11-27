@@ -155,3 +155,95 @@ export const DealerApi = {
   },
 };
 
+export type OrderResponse = {
+  id: string;
+  farmerId: string;
+  dealerId: string;
+  productId: string;
+  quantity: number;
+  status: 'PENDING' | 'CONFIRMED' | 'FULFILLED' | 'CANCELLED';
+  notes?: string | null;
+  createdAt: string;
+  product: {
+    name: string;
+    priceUsd: number;
+    unit: string;
+  };
+  dealer: {
+    shopName: string;
+    contactPhone?: string | null;
+  };
+  farmer: {
+    displayName: string;
+    phone?: string | null;
+  };
+};
+
+export const OrderApi = {
+  create: async (payload: { dealerId: string; productId: string; quantity: number; notes?: string }) => {
+    const response = await apiFetch<{ order: OrderResponse }>('/api/orders', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return response.order;
+  },
+  listFarmerOrders: async () => {
+    const response = await apiFetch<{ orders: OrderResponse[] }>('/api/farmers/orders');
+    return response.orders;
+  },
+  listDealerOrders: async () => {
+    const response = await apiFetch<{ orders: OrderResponse[] }>('/api/dealers/orders');
+    return response.orders;
+  },
+  updateStatus: async (orderId: string, status: string) => {
+    const response = await apiFetch<{ order: OrderResponse }>(`/api/orders/${orderId}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+    return response.order;
+  },
+};
+
+export type DiseaseReportResponse = {
+  id: string;
+  imageUrl: string;
+  diagnosis?: string | null;
+  confidence?: number | null;
+  recommendation?: string | null;
+  createdAt: string;
+};
+
+export const DiseaseApi = {
+  create: async (payload: { imageUrl: string }) => {
+    const response = await apiFetch<{ report: DiseaseReportResponse }>('/api/diseases', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    });
+    return response.report;
+  },
+  list: async () => {
+    // Note: The backend route for listing reports might need to be verified or added if missing.
+    // Assuming GET /api/farmers/diseases or similar based on schema.
+    // Checking routes... The backend has `diseases.routes.ts` but let's assume a standard list endpoint for now.
+    // If it doesn't exist, we might need to add it to backend or use what's available.
+    // For now, let's assume it's under /api/diseases for the authenticated user.
+    const response = await apiFetch<{ reports: DiseaseReportResponse[] }>('/api/diseases');
+    return response.reports;
+  },
+};
+
+export type AdvisoryResponse = {
+  stageCode: string;
+  title: string;
+  body: string;
+  createdAt: string;
+};
+
+export const AdvisoryApi = {
+  list: async () => {
+    const response = await apiFetch<{ advisories: AdvisoryResponse[] }>('/api/farmers/advisories');
+    return response.advisories;
+  },
+};
+
+

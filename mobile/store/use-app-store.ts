@@ -1,6 +1,6 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { create } from 'zustand';
-import { persist } from 'zustand/middleware';
+import { createJSONStorage, persist } from 'zustand/middleware';
 import { setAuthToken } from '@/lib/api';
 
 export type UserRole = 'farmer' | 'dealer';
@@ -232,7 +232,7 @@ export const useAppStore = create<AppState>()(
     }),
     {
       name: 'agrisphere-store',
-      getStorage: () => AsyncStorage,
+      storage: createJSONStorage(() => AsyncStorage),
       partialize: (state) => ({
         accessToken: state.accessToken,
         userEmail: state.userEmail,

@@ -86,7 +86,7 @@ export default function SettingsScreen() {
   };
 
   return (
-    <SafeAreaView style={[styles.safeArea, { backgroundColor: Colors[colorScheme].background }]}> 
+    <SafeAreaView style={[styles.safeArea, { backgroundColor: Colors[colorScheme].background }]}>
       <ThemedView style={styles.container}>
         <View style={styles.profileRow}>
           <Image source={require('@/assets/images/icon.png')} style={styles.profileLogo} />
@@ -96,7 +96,7 @@ export default function SettingsScreen() {
           </View>
         </View>
 
-        <ThemedView style={[styles.card, { backgroundColor: Colors[colorScheme].surface }]}> 
+        <ThemedView style={[styles.card, { backgroundColor: Colors[colorScheme].surface }]}>
           <ThemedText type="subtitle">Profile</ThemedText>
           <ThemedText style={styles.muted}>Current role: {role ? role.toUpperCase() : 'Unset'}</ThemedText>
           <TextInput
@@ -116,7 +116,7 @@ export default function SettingsScreen() {
           </Pressable>
         </ThemedView>
 
-        <ThemedView style={[styles.card, { backgroundColor: Colors[colorScheme].surface }]}> 
+        <ThemedView style={[styles.card, { backgroundColor: Colors[colorScheme].surface }]}>
           <ThemedText type="subtitle">Theme</ThemedText>
           <View style={styles.themeRow}>
             {themeOptions.map((option) => {
@@ -298,5 +298,8 @@ const styles = StyleSheet.create({
     borderRadius: 16,
     paddingVertical: 12,
     alignItems: 'center',
+  },
+  coordField: {
+    flex: 1,
   },
 });

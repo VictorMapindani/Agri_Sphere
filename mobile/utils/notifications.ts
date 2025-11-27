@@ -28,7 +28,9 @@ export async function scheduleStageNotifications(stages: CropStage[]) {
         body: stage.tasks[0] ?? 'Check AgriSphere for next actions.',
       },
       trigger: {
+        type: Notifications.SchedulableTriggerInputTypes.TIME_INTERVAL,
         seconds: stage.notifyMinutesFromNow * 60,
+        repeats: false,
       },
     });
   }

@@ -1,0 +1,130 @@
+{
+    "Diamond": [
+        {
+            "stage": "Planting & Emergence",
+            "startDay": 0,
+            "endDay": 12,
+            "advice": "Use certified seed tubers. Prepare well-drained ridges. Maintain even soil moisture to ensure uniform emergence."
+        },
+        {
+            "stage": "Vegetative Growth",
+            "startDay": 13,
+            "endDay": 35,
+            "advice": "Apply first top dressing with nitrogen fertilizer (e.g., ammonium nitrate). Control weeds and inspect for aphids or early blight."
+        },
+        {
+            "stage": "Tuber Initiation",
+            "startDay": 36,
+            "endDay": 55,
+            "advice": "Maintain consistent irrigation. Apply phosphate fertilizer. Monitor for leaf blight and start preventive spraying if needed."
+        },
+        {
+            "stage": "Bulking",
+            "startDay": 56,
+            "endDay": 85,
+            "advice": "Ensure adequate water supply every 5–7 days. Apply potassium fertilizer to enhance tuber size. Continue pest and disease control."
+        },
+        {
+            "stage": "Maturation & Harvest",
+            "startDay": 86,
+            "endDay": 110,
+            "advice": "Reduce irrigation to harden tuber skins. Stop fertilizer application. Harvest when 70–80% of the foliage has dried."
+        }
+    ],
+    "BP1": [
+        {
+            "stage": "Planting & Emergence",
+            "startDay": 0,
+            "endDay": 15,
+            "advice": "Use medium-sized certified seed. Keep ridges moist during the long emergence period typical of BP1."
+        },
+        {
+            "stage": "Vegetative Growth",
+            "startDay": 16,
+            "endDay": 45,
+            "advice": "Apply nitrogen and phosphorus fertilizer. Start fungicide spraying to prevent late blight. Hill up soil around stems."
+        },
+        {
+            "stage": "Tuber Initiation",
+            "startDay": 46,
+            "endDay": 70,
+            "advice": "Irrigate regularly. Apply potassium nitrate to support tuber set. Remove infected leaves promptly."
+        },
+        {
+            "stage": "Bulking",
+            "startDay": 71,
+            "endDay": 100,
+            "advice": "Maintain irrigation every 5 days. Continue fungicide schedule. Reduce nitrogen inputs to avoid hollow heart."
+        },
+        {
+            "stage": "Maturation & Harvest",
+            "startDay": 101,
+            "endDay": 130,
+            "advice": "Cut haulms two weeks before harvest. Stop irrigation. Harvest carefully to prevent bruising and sort for storage."
+        }
+    ],
+    "Amethyst": [
+        {
+            "stage": "Planting & Emergence",
+            "startDay": 0,
+            "endDay": 10,
+            "advice": "Use early-sprouted seed tubers. Lightly irrigate after planting to encourage quick emergence."
+        },
+        {
+            "stage": "Vegetative Growth",
+            "startDay": 11,
+            "endDay": 25,
+            "advice": "Apply nitrogen fertilizer early. Control weeds and pests to maximize rapid canopy development."
+        },
+        {
+            "stage": "Tuber Initiation",
+            "startDay": 26,
+            "endDay": 45,
+            "advice": "Ensure stable irrigation. Apply potassium fertilizer. Start early fungicide program."
+        },
+        {
+            "stage": "Bulking",
+            "startDay": 46,
+            "endDay": 70,
+            "advice": "Maintain soil moisture. Stop nitrogen fertilizer. Continue disease monitoring."
+        },
+        {
+            "stage": "Maturation & Harvest",
+            "startDay": 71,
+            "endDay": 90,
+            "advice": "Reduce irrigation and let tubers cure in the soil for firmness. Harvest once foliage yellows."
+        }
+    ],
+    "Lady Rosetta": [
+        {
+            "stage": "Planting & Emergence",
+            "startDay": 0,
+            "endDay": 9,
+            "advice": "Use pre-sprouted seeds. Avoid excessive irrigation; Lady Rosetta is prone to waterlogging."
+        },
+        {
+            "stage": "Vegetative Growth",
+            "startDay": 10,
+            "endDay": 25,
+            "advice": "Apply fertilizer early. Scout for aphids and early blight. Maintain ridge structure."
+        },
+        {
+            "stage": "Tuber Initiation",
+            "startDay": 26,
+            "endDay": 45,
+            "advice": "Irrigate moderately. Apply potassium nitrate. Keep foliage healthy to improve tuber quality."
+        },
+        {
+            "stage": "Bulking",
+            "startDay": 46,
+            "endDay": 70,
+            "advice": "Regular irrigation every 5–6 days. Monitor for blight and avoid late nitrogen top-ups."
+        },
+        {
+            "stage": "Maturation & Harvest",
+            "startDay": 71,
+            "endDay": 90,
+            "advice": "Stop irrigation 10 days before harvest. Harvest at full skin set to ensure crisp tuber texture."
+        }
+    ]
+}
